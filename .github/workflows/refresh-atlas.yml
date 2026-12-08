@@ -26,7 +26,7 @@ jobs:
         run: python3 bin/fetch_atlas_data.py --report "$RUNNER_TEMP/report.txt"
 
       - name: Rebuild the page data
-        run: python3 bin/build_atlas_data.py
+        run: python3 bin/build_atlas_data.py 2> >(tee -a "$RUNNER_TEMP/report.txt" >&2)
 
       - name: Open a pull request if anything changed
         env:

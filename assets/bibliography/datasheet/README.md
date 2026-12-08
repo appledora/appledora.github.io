@@ -20,4 +20,4 @@ Caveats
 
 ## Refreshing
 
-`bin/fetch_atlas_data.py` re-downloads `nodes.csv` and `citation_edges.csv` from OpenAlex; `bin/build_atlas_data.py` then rebuilds the files the Atlas page loads. A GitHub Action (`.github/workflows/refresh-atlas.yml`) does both every other month and opens a pull request. Which papers count as mine is set in `bin/atlas_papers.json`. The other files in this folder (`my_papers.csv`, `papers_i_cited.csv`, `papers_citing_me.csv`, `graph.json`) are from the original export and are not refreshed.
+`bin/fetch_atlas_data.py` re-downloads `nodes.csv` and `citation_edges.csv` from OpenAlex; `bin/build_atlas_data.py` then rebuilds the files the Atlas page loads. A GitHub Action (`.github/workflows/refresh-atlas.yml`) does both every other month and opens a pull request. Which papers count as mine is set in `bin/atlas_papers.json`. Which topic each paper sits under is set by hand in `bin/atlas_topics.json` (a new paper shows up under "Unsorted" until you add a line for it). The other files in this folder (`my_papers.csv`, `papers_i_cited.csv`, `papers_citing_me.csv`, `graph.json`) are from the original export and are not refreshed.

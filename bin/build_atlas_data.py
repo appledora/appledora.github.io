@@ -3,45 +3,19 @@
 Reads  assets/bibliography/datasheet/{nodes.csv,citation_edges.csv}
 Writes assets/bibliography/atlas/{graph.json,abstracts.json}
 
-Each of my papers is assigned to one theme in THEMES below (matched by title
-fragment). Every cited / citing paper is placed under the theme(s) of the
-papers of mine it connects to.
+Topics are edited by hand in bin/atlas_topics.json: a list of themes, and a
+map from each of my papers (OpenAlex id) to one theme. Every cited / citing
+paper is placed under the theme(s) of the papers of mine it connects to.
+A paper of mine with no entry goes into an "Unsorted" theme and is reported.
 """
 import csv, json, collections, pathlib
 
-# (theme name, one-line blurb, [(title fragment, venue label or None)])
-# Venue labels match the Publications page; None falls back to the OpenAlex venue + year.
-THEMES = [
-    ("Multimodal evaluation & robustness",
-     "Benchmarks and attacks that show where vision-language models fall short.",
-     [("Seeing Isn", "ECCV 2026"), ("Vision-LLMs Can Fool", "NeurIPS Workshop 2024")]),
-    ("Efficient adaptation & compression",
-     "Adapting and compressing networks with a handful of parameters.",
-     [("RECAST", "ICLR 2025"), ("Decompose, Mix, Adapt", "CVPR 2026")]),
-    ("Interpretability & unlearning",
-     "What models represent inside, and what they still know after we try to erase it.",
-     [("Representation-Aware Unlearning", "EMNLP Findings 2026")]),
-    ("Low-resource speech",
-     "Speech recognition datasets and benchmarks for Bangla and its dialects.",
-     [("OOD-Speech", "Interspeech 2023"), ("Are ASR foundation", "AACL-IJCNLP 2025")]),
-    ("Language & culture benchmarks",
-     "Datasets and benchmarks that test language models on culture, dialect and low-resource languages.",
-     [("From Facts to Folklore", "AACL-IJCNLP 2025"), ("CulturalRiddles", None), ("Last Translation Benchmark", None),
-      ("Mapping Violence", None), ("TEAM-Atreides", "SemEval 2022")]),
-    ("Health & bioinformatics",
-     "Early work on disease surveillance and genome analysis.",
-     [("Observing the Unobserved", "FLAIRS 2021"), ("Exploring the Scope", "KDD-Health 2022"),
-      ("Choice of assemblers", "Briefings in Bioinformatics 2021")]),
-    ("Applied vision",
-     "Vision pipelines for real-world detection and retail checkout.",
-     [("VISTA", "CVPR Workshop 2022")]),
-]
-
-import argparse
+import argparse, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 _ap = argparse.ArgumentParser(description=__doc__)
 _ap.add_argument("--src", type=pathlib.Path, default=ROOT / "assets/bibliography/datasheet")
+_ap.add_argument("--topics", type=pathlib.Path, default=ROOT / "bin/atlas_topics.json")
 _ap.add_argument("--out", type=pathlib.Path, default=ROOT / "assets/bibliography/atlas")
 _args = _ap.parse_args()
 SRC, OUT = _args.src, _args.out
@@ -60,14 +34,31 @@ for n in nodes:
 nodes = list(merged.values())
 by_id = merged
 
-theme_of, venue_label = {}, {}
+cfg = json.load(open(_args.topics, encoding="utf-8"))
+THEMES = [(t["name"], t["blurb"]) for t in cfg["themes"]]
+theme_index = {name: i for i, (name, _) in enumerate(THEMES)}
+bad = sorted({p["theme"] for p in cfg["papers"].values() if p["theme"] not in theme_index})
+if bad:
+    raise SystemExit(f"bin/atlas_topics.json: unknown theme(s) {bad}. Add them under \"themes\" or fix the spelling.")
+
+theme_of, venue_label, unsorted = {}, {}, []
 for n in nodes:
     if n["role"] != "mine":
         continue
-    hits = [(i, label) for i, (_, _, papers) in enumerate(THEMES) for frag, label in papers if frag.lower() in n["title"].lower()]
-    if len(hits) != 1:
-        raise SystemExit(f"Paper needs exactly one theme in THEMES (got {len(hits)}): {n['title']}")
-    theme_of[n["openalex_id"]], venue_label[n["openalex_id"]] = hits[0]
+    entry = cfg["papers"].get(n["openalex_id"])
+    if entry is None:
+        unsorted.append(n)
+        continue
+    theme_of[n["openalex_id"]] = theme_index[entry["theme"]]
+    venue_label[n["openalex_id"]] = entry.get("venue")
+if unsorted:
+    THEMES.append(("Unsorted", "New papers waiting for a topic. Add them to bin/atlas_topics.json."))
+    for n in unsorted:
+        theme_of[n["openalex_id"]] = len(THEMES) - 1
+        print(f"UNSORTED: {n['openalex_id']}  {n['title']} ({n['year']})  -> add to bin/atlas_topics.json", file=sys.stderr)
+stale = sorted(set(cfg["papers"]) - {n["openalex_id"] for n in nodes if n["role"] == "mine"})
+for i in stale:
+    print(f"NOTE: {i} ({cfg['papers'][i].get('title', '')}) is in atlas_topics.json but is no longer one of your papers", file=sys.stderr)
 
 neighbours = collections.defaultdict(list)
 for e in edges:
@@ -105,7 +96,7 @@ for n in nodes:
         abstracts[i] = n["abstract"]
 
 themes = []
-for idx, (name, blurb, _) in enumerate(THEMES):
+for idx, (name, blurb) in enumerate(THEMES):
     members = [s for s in slim if s["th"] and s["th"][0] == idx]
     kw = collections.Counter(k.lower() for s in members for k in s["kw"])
     themes.append({

@@ -229,7 +229,8 @@ def main():
     if old:
         say(f"before: {len(old)} nodes, {len(old_mine)} mine")
         for i in sorted(set(mine) - old_mine):
-            say(f"  + new paper of mine: {nodes[i]['title']} ({nodes[i]['year']})  [{i}]")
+            say(f"  + new paper of mine: {nodes[i]['title']} ({nodes[i]['year']})")
+            say(f'      add to "papers" in bin/atlas_topics.json:  "{i}": {{"theme": "<theme>", "venue": null}}')
         for i in sorted(old_mine - set(mine)):
             say(f"  - no longer mine: {old[i]['title']}  [{i}]")
     if duplicates:

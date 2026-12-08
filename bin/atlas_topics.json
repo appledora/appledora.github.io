@@ -1,0 +1,114 @@
+{
+  "themes": [
+    {
+      "name": "Multimodal evaluation & robustness",
+      "blurb": "Benchmarks and attacks that show where vision-language models fall short."
+    },
+    {
+      "name": "Efficient adaptation & compression",
+      "blurb": "Adapting and compressing networks with a handful of parameters."
+    },
+    {
+      "name": "Interpretability & unlearning",
+      "blurb": "What models represent inside, and what they still know after we try to erase it."
+    },
+    {
+      "name": "Low-resource speech",
+      "blurb": "Speech recognition datasets and benchmarks for Bangla and its dialects."
+    },
+    {
+      "name": "Language & culture benchmarks",
+      "blurb": "Datasets and benchmarks that test language models on culture, dialect and low-resource languages."
+    },
+    {
+      "name": "Health & bioinformatics",
+      "blurb": "Early work on disease surveillance and genome analysis."
+    },
+    {
+      "name": "Applied vision",
+      "blurb": "Vision pipelines for real-world detection and retail checkout."
+    }
+  ],
+  "papers": {
+    "W4414854717": {
+      "title": "Seeing Isn’t Orienting: A Cognitively Informed Hierarchical Benchmark for Object Orientation in MLLMs",
+      "theme": "Multimodal evaluation & robustness",
+      "venue": "ECCV 2026"
+    },
+    "W4391506087": {
+      "title": "Vision-LLMs Can Fool Themselves with Self-Generated Typographic Attacks",
+      "theme": "Multimodal evaluation & robustness",
+      "venue": "NeurIPS Workshop 2024"
+    },
+    "W7147187476": {
+      "title": "Decompose, Mix, Adapt: A Unified Framework for Parameter-Efficient Neural Network Recombination and Compression",
+      "theme": "Efficient adaptation & compression",
+      "venue": "CVPR 2026"
+    },
+    "W4404988207": {
+      "title": "RECAST: Reparameterized, Compact weight Adaptation for Sequential Tasks",
+      "theme": "Efficient adaptation & compression",
+      "venue": "ICLR 2025"
+    },
+    "W7124435700": {
+      "title": "Representation-Aware Unlearning via Activation Signatures: From Suppression to Entity-Signature Attenuation",
+      "theme": "Interpretability & unlearning",
+      "venue": "EMNLP Findings 2026"
+    },
+    "W7138176874": {
+      "title": "Are ASR foundation models generalized enough to capture features of regional dialects for low-resource languages?",
+      "theme": "Low-resource speech",
+      "venue": "AACL-IJCNLP 2025"
+    },
+    "W4385823011": {
+      "title": "OOD-Speech: A Large Bengali Speech Recognition Dataset for Out-of-Distribution Benchmarking",
+      "theme": "Low-resource speech",
+      "venue": "Interspeech 2023"
+    },
+    "W7223218618": {
+      "title": "CulturalRiddles: A Multicultural Benchmark of Riddles",
+      "theme": "Language & culture benchmarks",
+      "venue": null
+    },
+    "W7208726007": {
+      "title": "Last Translation Benchmark",
+      "theme": "Language & culture benchmarks",
+      "venue": null
+    },
+    "W7138401047": {
+      "title": "From Facts to Folklore: Evaluating Large Language Models on Bengali Cultural Knowledge",
+      "theme": "Language & culture benchmarks",
+      "venue": "AACL-IJCNLP 2025"
+    },
+    "W4394984219": {
+      "title": "Mapping Violence: Developing an Extensive Framework to Build a Bangla Sectarian Expression Dataset from Social Media Interactions",
+      "theme": "Language & culture benchmarks",
+      "venue": null
+    },
+    "W4287887109": {
+      "title": "TEAM-Atreides at SemEval-2022 Task 11: On leveraging data augmentation and ensemble to recognize complex Named Entities in Bangla",
+      "theme": "Language & culture benchmarks",
+      "venue": "SemEval 2022"
+    },
+    "W3151743941": {
+      "title": "Choice of assemblers has a critical impact on de novo assembly of SARS-CoV-2 genome and characterizing variants",
+      "theme": "Health & bioinformatics",
+      "venue": "Briefings in Bioinformatics 2021"
+    },
+    "W3163196397": {
+      "title": "Observing the Unobserved: A Newspaper Based Dengue Surveillance System for the Low-Income Regions of Bangladesh",
+      "theme": "Health & bioinformatics",
+      "venue": "FLAIRS 2021"
+    },
+    "W3185061893": {
+      "title": "Exploring the Scope and Potential of Local Newspaper-based Dengue Surveillance in Bangladesh",
+      "theme": "Health & bioinformatics",
+      "venue": "KDD-Health 2022"
+    },
+    "W4292787324": {
+      "title": "VISTA: Vision Transformer enhanced by U-Net and Image Colorfulness Frame Filtration for Automatic Retail Checkout",
+      "theme": "Applied vision",
+      "venue": "CVPR Workshop 2022"
+    }
+  }
+}
