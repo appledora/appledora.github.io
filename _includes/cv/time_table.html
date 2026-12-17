@@ -45,6 +45,13 @@
             </tbody>
             </table>
             {% endif %}
+            {% if content.quest %}
+              <div class="quest-line ml-1 ml-md-4">
+                <span class="quest-tag">QUEST</span>
+                <span class="quest-text">{{ content.quest }}</span>
+                {% if content.difficulty %}<span class="quest-stars" role="img" aria-label="Difficulty {{ content.difficulty }} out of 5" title="Difficulty {{ content.difficulty }}/5">{% for i in (1..5) %}{% if i <= content.difficulty %}★{% else %}☆{% endif %}{% endfor %}</span>{% endif %}
+              </div>
+            {% endif %}
             {% if content.maindescription %}
               <div class="ml-1 ml-md-4 ">{{ content.maindescription }}</div>
             {% endif %}

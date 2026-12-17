@@ -1,6 +1,8 @@
 ---
 ---
 @article{tasnim2026crisp,
+  mapid       = {crisp},
+  tags        = {research/Efficient adaptation, life/PhD at BU},
   title       = {Decompose, Mix, Adapt: A Unified Framework for Parameter-Efficient Neural Network Recombination and Compression},
   author      = {Nazia Tasnim and Shrimai Prabhumoye and Bryan A. Plummer},
   year        = {2026},
@@ -13,6 +15,8 @@
   abstract    = {Parameter Recombination (PR) methods aim to efficiently compose the weights of a neural network, and encompasses tasks like Parameter-Efficient FineTuning (PEFT) and Model Compression (MC), among others. Most methods typically focus on one application of PR, which can make composing them challenging. For example, when deploying a large model you may wish to compress the model and also quickly adapt to new settings. However, PEFT methods often can still contain millions of parameters. This may be small compared to the original model size, but can be problematic in resource constrained deployments like edge devices, where they take a larger portion of the compressed model's parameters. To address this, we present Coefficient-gated weight Recombination by Interpolated Shared basis Projections (\method{}), a general approach that can address multiple PR tasks within the same framework, which can enable seamless integration. It accomplishes this by using a factorization process that decomposes pretrained weights into basis matrices and their component projections. Sharing these basis matrices across layers and adjusting its size enables us to perform MC, whereas the small size of the projection weights (fewer than 200 in some experiments) enables \method{} support PEFT. Experiments on ViT models show \method{} outperforms methods from prior work capable of dual-task applications by 4-5% while also outperforming the state-of-the-art in PEFT by 1.5% and PEFT+MC combinations by almost 1%.}
 }
 @article{nichols2025rightupdisentanglingorientation,
+  mapid       = {orient},
+  tags        = {research/Multimodal evaluation, life/PhD at BU},
   title       = {Seeing Isn't Orienting: A Cognitively Grounded Hierarchical Benchmark for Object Orientation in MLLMs},
   author      = {Nazia Tasnim and Keanu Nichols and Yuting Yan and Nicholas Ikechukwu and Elva Zou and Deepti Ghadiyaram and Bryan A. Plummer},
   year        = {2026},
@@ -25,6 +29,8 @@
   abstract    = {Humans develop object orientation understanding progressively, from recognizing which way an object faces to reasoning about orientations across multiple objects. Yet existing vision-language benchmarks largely conflate orientation with broader spatial reasoning. We introduce Discriminative Orientation Reasoning Intelligence (DORI), a cognition-informed hierarchical benchmark that establishes object orientation as the primary evaluation target. DORI decomposes orientation into four dimensions, each evaluated at coarse (categorical) and granular (metric) levels, yielding 33,656 multiple-choice questions over 13,652 real-world and synthetic images from 14 sources. Its design isolates orientation from confounding factors through object isolation, standardized reference frames, and structured prompts. Evaluating 26 state-of-the-art vision-language models reveals a consistent limitation: models strong on general spatial benchmarks remain near-random on object-centric orientation reasoning. The best model achieves only 64.2\% on coarse and 42.9\% on granular judgments, with the largest drops on compound rotations and inter-object reference frame shifts. Large coarse-to-granular performance gaps further indicate reliance on categorical heuristics rather than geometric reasoning. These results establish object orientation understanding as a fundamental open challenge for multimodal systems.}
 }
 @article{mahmood2026representationawareunlearningactivationsignatures,
+  mapid       = {unlearn},
+  tags        = {research/Interpretability & unlearning},
   title       = {Representation-Aware Unlearning via Activation Signatures: From Suppression to Knowledge-Signature Erasure},
   author      = {Syed Naveed Mahmood and Md. Rezaur Rahman Bhuiyan and Tasfia Zaman and Jareen Tasneem Khondaker and Md. Sameer Sakib and K. M. Shadman Wadith and Nazia Tasnim and Farig Sadeque},
   year        = {2026},
@@ -37,6 +43,8 @@
   abstract    = {Selective knowledge erasure from LLMs is critical for GDPR compliance and model safety, yet current unlearning methods conflate behavioral suppression with true knowledge removal, allowing latent capabilities to persist beneath surface-level refusals. In this work, we address this challenge by introducing Knowledge Immunization Framework (KIF), a representation-aware architecture that distinguishes genuine erasure from obfuscation by targeting internal activation signatures rather than surface outputs. Our approach combines dynamic suppression of subject-specific representations with parameter-efficient adaptation, enabling durable unlearning without full model retraining. KIF achieves near-oracle erasure (FQ approx 0.99 vs. 1.00) while preserving utility at oracle levels (MU = 0.62), effectively breaking the stability-erasure tradeoff that has constrained all prior work. We evaluate both standard foundation models (Llama and Mistral) and reasoning-prior models (Qwen and DeepSeek) across 3B to 14B parameters. Our observation shows that standard models exhibit scale-independent true erasure (<3% utility drift), while reasoning-prior models reveal fundamental architectural divergence. Our comprehensive dual-metric evaluation protocol, combining surface-level leakage with latent trace persistence, operationalizes the obfuscation - erasure distinction and enables the first systematic diagnosis of mechanism-level forgetting behavior across model families and scales.}
 }
 @article{tasnim2024recastreparameterizedcompactweight,
+  mapid       = {recast},
+  tags        = {research/Efficient adaptation, life/PhD at BU},
   journal     = {ICLR},
   title       = {RECAST: Reparameterized, Compact weight Adaptation for Sequential Tasks},
   author      = {Nazia Tasnim and Bryan A. Plummer},
@@ -49,6 +57,8 @@
   abstract    = {Incremental learning aims to adapt to new sets of categories over time with minimal computational overhead. Prior work often addresses this task by training efficient task-specific adaptors that modify frozen layer weights or features to capture relevant information without affecting predictions on previously learned categories. While these adaptors are generally more efficient than finetuning the entire network, they still require tens to hundreds of thousands of task-specific trainable parameters even for relatively small networks, making it challenging to operate on resource-constrained environments with high communication costs like edge devices or mobile phones. Thus, we propose Reparameterized, Compact weight Adaptation for Sequential Tasks (RECAST), a novel method that dramatically reduces task-specific trainable parameters to fewer than 50 - several orders of magnitude less than competing methods like LoRA. RECAST accomplishes this efficiency by learning to decompose layer weights into a soft parameter-sharing framework consisting of shared weight templates and very few module-specific scaling factors or coefficients. This soft parameter-sharing framework allows for effective task-wise reparameterization by tuning only these coefficients while keeping templates frozen.A key innovation of RECAST is the novel weight reconstruction pipeline called Neural Mimicry, which eliminates the need for pretraining from scratch. This allows for high-fidelity emulation of existing pretrained weights within our framework and provides quick adaptability to any model scale and architecture}
 }
 @article{chowdhury2025factsfolkloreevaluatinglarge,
+  mapid       = {folklore},
+  tags        = {languages/Language & culture},
   title         = {From Facts to Folklore: Evaluating Large Language Models on Bengali Cultural Knowledge},
   author      = {Nafis Chowdhury and Moinul Haque and Anika Ahmed and Nazia Tasnim and Md. Istiak Hossain Shihab and Sajjadur Rahman and Farig Sadeque},
   year          = {2025},
@@ -64,6 +74,8 @@
   abstract      = {Recent progress in NLP research has demonstrated remarkable capabilities of large language models (LLMs) across a wide range of tasks. While recent multilingual benchmarks have advanced cultural evaluation for LLMs, critical gaps remain in capturing the nuances of low-resource cultures. Our work addresses these limitations through a Bengali Language Cultural Knowledge (BLanCK) dataset including folk traditions, culinary arts, and regional dialects. Our investigation of several multilingual language models shows that while these models perform well in non-cultural categories, they struggle significantly with cultural knowledge and performance improves substantially across all models when context is provided, emphasizing context-aware architectures and culturally curated training data.}
 }
 @article{dipto2025asrregionaldialects,
+  mapid       = {dialects},
+  tags        = {languages/Low-resource speech, languages/Language & culture},
   title         = {Are ASR foundation models generalized enough to capture features of regional dialects for low-resource languages?},
   author      = {Tawsif Tashwar Dipto and Azmol Hossain and Rubayet Sabbir Faruque and Md. Rezuwan Hassan and Kanij Fatema and Tanmoy Shome and Ruwad Naswan and Md. Foriduzzaman Zihad and Mohaymen Ul Anam and Nazia Tasnim and Hasan Mahmud and Md Kamrul Hasan and Md. Mehedi Hasan Shawon and Farig Sadeque and Tahsin Reasat},
   year          = {2025},
@@ -79,6 +91,8 @@
   abstract      = {Conventional research on speech recognition modeling relies on the canonical form for most low-resource languages while automatic speech recognition (ASR) for regional dialects is treated as a fine-tuning task. To investigate the effects of dialectal variations on ASR we develop a 78-hour annotated Bengali Speech-to-Text (STT) corpus named Ben-10. Investigation from linguistic and data-driven perspectives shows that speech foundation models struggle heavily in regional dialect ASR, both in zero-shot and fine-tuned settings. We observe that all deep learning methods struggle to model speech data under dialectal variations, but dialect specific model training alleviates the issue. Our dataset also serves as a out-of-distribution (OOD) resource for ASR modeling under constrained resources in ASR algorithms. The dataset and code developed for this project are publicly available.}
 }
 @article{qraaitem2024arxiv,
+  mapid       = {typo},
+  tags        = {research/Multimodal evaluation, life/PhD at BU},
   journal     = {NeuRIPSW},
   title       = {Vision-LLMs Can Fool Themselves with Self-Generated Typographic Attacks},
   author      = {Maan Qraitem and Nazia Tasnim and Piotr Teterwak and Kate Saenko and Bryan A. Plummer},
@@ -92,18 +106,22 @@
 }
 
 @article{rakib2023oodspeech,
+  mapid       = {ood},
+  tags        = {languages/Low-resource speech},
   abbr        = {speech},
   title       = {OOD-Speech: A Large Bengali Speech Recognition Dataset for Out-of-Distribution Benchmarking},
   author      = {Fazle Rabbi Rakib and Souhardya Saha Dip and Samiul Alam and Nazia Tasnim and Md. Istiak Hossain Shihab and Md. Nazmuddoha Ansary and Syed Mobassir Hossen and Marsia Haque Meghla and Mamunur Mamun and Farig Sadeque and Sayma Sultana Chowdhury and Tahsin Reasat and Asif Sushmit and Ahmed Imtiaz Humayun},
   journal     = {INTERSPEECH},
   year        = {2023},
   bibtex_show = {true},
-  selected    = {true},
+  selected    = {false},
   preview     = {ood.png},
   pdf         = {https://arxiv.org/pdf/2305.09688},
   abstract    = {We present OOD-Speech, the first out-of-distribution (OOD) benchmarking dataset for Bengali automatic speech recognition (ASR). Being one of the most spoken languages globally, Bengali portrays large diversity in dialects and prosodic features, which demands ASR frameworks to be robust towards distribution shifts. For example, islamic religious sermons in Bengali are delivered with a tonality that is significantly different from regular speech. Our training dataset is collected via massively online crowdsourcing campaigns which resulted in 1177.94 hours collected and curated from  native Bengali speakers from South Asia. Our test dataset comprises 23.03 hours of speech collected and manually annotated from 17 different sources, e.g., Bengali TV drama, Audiobook, Talk show, Online class, and Islamic sermons to name a few. OOD-Speech is jointly the largest publicly available speech dataset, as well as the first out-of-distribution ASR benchmarking dataset for Bengali.}
 }
 @article{10.1109/cvprw56347.2022.00359,
+  mapid       = {vista},
+  tags        = {applied/Applied vision},
   abbr        = {vision},
   title       = {Vista: vision transformer enhanced by u-net and image colorfulness frame filtration for automatic retail checkout},
   author      = {Md. Istiak Hossain Shihab and Nazia Tasnim and Hasib Zunair and Labiba Kanij Rupty and Nabeel Mohammed},
@@ -117,6 +135,8 @@
 }
 
 @article{10.18653/v1/2022.semeval-1.209,
+  mapid       = {semeval},
+  tags        = {languages/Language & culture},
   title       = {On leveraging data augmentation and ensemble to recognize complex named entities in bangla},
   author      = {Nazia Tasnim and Md. Istiak Shihab and Asif Shahriyar Sushmit and Steven Bethard and Farig Sadeque},
   journal     = {SemEval},
@@ -130,6 +150,8 @@
   abstract    = {Many areas, such as the biological and healthcare domain, artistic works, and organization names, have nested, overlapping, discontinuous entity mentions that may even be syntactically or semantically ambiguous in practice. Traditional sequence tagging algorithms are unable to recognize these complex mentions because they may violate the assumptions upon which sequence tagging schemes are founded. In this paper, we describe our contribution to SemEval 2022 Task 11 on identifying such complex Named Entities. We have leveraged the ensemble of multiple ELECTRA-based models that were exclusively pretrained on the Bangla language with the performance of ELECTRA-based models pretrained on English to achieve competitive performance on the Track-11. Besides providing a system description, we will also present the outcomes of our experiments on architectural decisions, dataset augmentations, and post-competition findings.}
 }
 @article{10.32473/flairs.v34i1.128552,
+  mapid       = {dengue},
+  tags        = {applied/Health & bioinformatics},
   title       = {Observing the unobserved: a newspaper based dengue surveillance system for the low-income regions of bangladesh},
   author      = {Nazia Tasnim and Md. Istiak Hossain Shihab and Moqsadur Rahman and Jillur Rahman Saurav and Sheikh Rabiul Islam and Mohammad Ruhul Amin},
   journal     = {FLAIRS},
@@ -145,6 +167,8 @@
 }
 
 @article{tasnim2021exploringscopepotentiallocal,
+  mapid       = {kdd},
+  tags        = {applied/Health & bioinformatics},
   title       = { Exploring the Scope and
                  Potential of Local Newspaper-based Dengue Surveillance in Bangladesh},
   author      = {Nazia Tasnim and Md. Istiak Hossain Shihab and Moqsadur Rahman and Sheikh Rabiul Islam and Mohammad Ruhul Amin},
@@ -159,6 +183,8 @@
   pdf         = {https://arxiv.org/pdf/2107.14095}
 }
 @article{10.1093/bib/bbab102,
+  mapid       = {assemblers},
+  tags        = {applied/Health & bioinformatics},
   title       = {Choice of assemblers has a critical impact on de novo assembly of sars-cov-2 genome and characterizing variants},
   author      = {Rashedul Islam and Rajan Saha Raju and Nazia Tasnim and Istiak Hossain Shihab and Maruf Ahmed Bhuiyan and Yusha Araf and Tofazzal Islam},
   journal     = {Briefings in Bioinformatics},
@@ -172,6 +198,8 @@
   pdf         = {https://academic.oup.com/bib/article/22/5/bbab102/6210065?login=false}
 }
 @article{https://doi.org/10.13140/rg.2.2.18174.72006,
+  mapid       = {vehicle},
+  tags        = {applied/Applied vision},
   url       = {http://rgdoi.net/10.13140/RG.2.2.18174.72006},
   language  = {en},
   title     = {Team Passphrase: Dhaka AI Vehicle Detection Challenge 4th place Submission},

@@ -2,7 +2,7 @@
 
 Personal academic site of Nazia Tasnim: <https://appledora.github.io>
 
-Built with Jekyll on a heavily modified [al-folio](https://github.com/alshedivat/al-folio) theme. The look is a game-style "terminal": a START page, a publications list with animated thumbnails, a questlog for news, an artifacts page for tools and datasets, an interactive research atlas, and a BONUS page.
+Built with Jekyll on a heavily modified [al-folio](https://github.com/alshedivat/al-folio) theme. The look is a game-style "terminal": a START page, a publications list with animated thumbnails, a questlog for news, an artifacts page for tools and datasets, an interactive map linking papers and events by topic, and a BONUS page.
 
 ## Pages
 
@@ -10,7 +10,7 @@ Built with Jekyll on a heavily modified [al-folio](https://github.com/alshedivat
 |---|---|---|
 | ⚔️ START | `_pages/about.md`, `_layouts/about.html` | Front matter holds the status board, stat table and venue links. The body is the bio. |
 | 🪶 PUBLICATIONS | `_pages/publications.md` | `_bibliography/papers.bib` |
-| 🗺️ ATLAS | `_pages/atlas.md`, `assets/js/atlas.js` | `assets/bibliography/atlas/*.json` (see [Atlas](#atlas)) |
+| 🗺️ MAP | `_pages/map.md`, `assets/js/map.js`, `_layouts/bib_map.html` | `tags` / `mapid` in `papers.bib` and `tags` / `papers` in `news.yml` |
 | 📜 QUESTLOG | `_pages/news.md` | `_data/news.yml` |
 | 🏺 ARTIFACTS | `_pages/projects.md` | `_data/projects.yml` |
 | 🏆 BONUS | `_pages/cv.md`, `_layouts/cv.html` | `_data/cv.yml` (education, experience, interests) |
@@ -29,34 +29,30 @@ Hidden pages: `blog.md` and `accolades.md` (`nav: false`).
 - **Education, experience, interests:** edit `_data/cv.yml`.
 - **CV:** replace `assets/pdf/cv.pdf`.
 
-## Atlas
+## The map
 
-The ATLAS tab is a d3 map of my papers grouped by topic, with what each builds on and who cites it. The data comes from OpenAlex and is rebuilt by a small pipeline in `bin/`:
+The MAP tab is a d3 graph of topics, papers and events. There is no separate data file: you only edit `_bibliography/papers.bib` and `_data/news.yml`, and nothing is fetched.
 
-```
-OpenAlex ──fetch_atlas_data.py──▶ assets/bibliography/datasheet/{nodes,citation_edges}.csv
-                                  ──build_atlas_data.py──▶ assets/bibliography/atlas/{graph,abstracts}.json
-```
+**Papers** (`papers.bib`): add two fields to an entry.
 
-| File | Job |
-|---|---|
-| `bin/atlas_papers.json` | Which OpenAlex works count as mine (`include` / `exclude`), plus name searches that only *report* candidates. |
-| `bin/atlas_topics.json` | The topic list, and which topic each of my papers sits under. Edited by hand. |
-| `bin/fetch_atlas_data.py` | Downloads papers, references and citers into the two CSVs. `--dry-run` to preview. |
-| `bin/build_atlas_data.py` | Turns the CSVs into the JSON the page loads. |
-
-**Adding a paper to the atlas:** add its OpenAlex ID to `include` in `atlas_papers.json`, then add a line for it under `papers` in `atlas_topics.json`. A paper with no topic shows up in an "Unsorted" column until you do.
-
-**Refresh by hand:**
-
-```bash
-python3 bin/fetch_atlas_data.py     # set OPENALEX_EMAIL for faster rate limits (optional)
-python3 bin/build_atlas_data.py
+```bibtex
+mapid = {recast},
+tags  = {research/Efficient adaptation, life/PhD at BU},
 ```
 
-**Refresh automatically:** `.github/workflows/refresh-atlas.yml` runs on the 1st of every other month (and on demand from the Actions tab). It opens a pull request with the data diff and the fetch report. Merging it deploys the site. This needs *Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests"*.
+**News** (`news.yml`): add `tags:`, and `papers:` to link an item to papers by their `mapid`. Items without `tags` stay off the map.
 
-More detail on the data columns: `assets/bibliography/datasheet/README.md`.
+```yaml
+- date: 2025-01-22
+  tags: ["research/Efficient adaptation", "life/PhD at BU"]
+  papers: [recast]
+```
+
+How the tags work:
+- **A tag is a topic.** Every distinct tag becomes a hub; anything that shares a tag connects to it. Two topics are linked when some paper or event carries both (that is how Teaching connects to PhD at BU).
+- **`domain/Topic`** sets the colour and the region of the map. Use the same domain every time you write a topic. Spelling is matched case-insensitively. A tag with no domain goes in an "Other" region.
+- **Domains** can be any word. `research`, `languages`, `applied` and `life` have fixed colours; new ones get the next spare colour.
+- **`mapid`** is a short id for a paper, used by `papers:` in news items. It defaults to the bibtex key.
 
 ## Running locally
 
@@ -69,7 +65,7 @@ A Dockerfile and `docker-compose.yml` from the upstream theme are still here if 
 
 ## Where the styling lives
 
-- `_sass/_terminal-theme.scss`: START, publications, questlog, artifacts and atlas.
+- `_sass/_terminal-theme.scss`: START, publications, questlog, artifacts and map.
 - `_sass/_bonus-theme.scss`: the BONUS page.
 - `assets/js/retro-8bit.js`: small retro effects used across pages.
 - `assets/img/nazia_dp_dither.png`: pre-dithered copy of the profile photo. It must sit next to `nazia_dp.jpg` with `_dither` added to the name.

@@ -684,6 +684,191 @@ hr.pixel-divider.sword {
   }
 }
 
+/* Inventory flavour text: a tooltip above the slot on hover, or on focus (tap) for touch. */
+.cv .card.cv-category-card:nth-of-type(6) .inv-slot {
+  &:focus-visible { outline: 3px solid $quest-gold; outline-offset: 2px; }
+
+  .inv-tip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    z-index: 5;
+    width: max-content;
+    max-width: 13rem;
+    padding: 0.4rem 0.6rem;
+    transform: translateX(-50%);
+    background: $quest-ink;
+    color: #ffffff;
+    border: 2px solid $quest-gold;
+    font-family: 'VT323', 'Courier New', monospace;
+    font-size: 1.05rem;
+    line-height: 1.15;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.12s steps(2);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border: 6px solid transparent;
+      border-top-color: $quest-gold;
+    }
+  }
+
+  &:hover .inv-tip,
+  &:focus .inv-tip { opacity: 1; visibility: visible; }
+}
+
+/* Experience: one-line quest + difficulty stars under the plain title/dates. */
+.cv .card.cv-category-card .quest-line {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  margin: 0.15rem 0 0.1rem;
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: $quest-ink;
+
+  .quest-tag {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.45rem;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    background: $quest-purple;
+    padding: 0.2rem 0.4rem;
+  }
+  .quest-stars {
+    margin-left: auto;
+    color: #d98f00;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+}
+
+/* NPC dialogue box (top of /misc). Plain list of lines without JS; typewriter with it. */
+.npc {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.9rem;
+  margin: 1rem 0 1.25rem;
+
+  .npc-avatar {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border: 3px solid $quest-ink;
+    box-shadow: 3px 3px 0 $quest-gold;
+    image-rendering: pixelated;
+    background: #ffffff;
+  }
+
+  .npc-box {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding: 0.9rem 1rem 0.7rem;
+    background: #ffffff;
+    border: 3px solid $quest-ink;
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 $quest-gold, inset 0 0 0 3px #ffffff, inset 0 0 0 5px rgba($quest-purple, 0.35);
+  }
+
+  .npc-name {
+    position: absolute;
+    top: -0.75rem;
+    left: 0.9rem;
+    padding: 0.2rem 0.5rem;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    background: $quest-purple;
+    border: 2px solid $quest-ink;
+  }
+
+  .npc-lines {
+    margin: 0.35rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: 'VT323', 'Courier New', monospace;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: $quest-ink;
+  }
+  .npc-line { margin: 0 0 0.35rem; }
+  .npc-line[hidden] { display: none; }
+  &.is-live:not(.is-skipped) .npc-lines { min-height: 3.9rem; }
+
+  .npc-controls { display: flex; justify-content: flex-end; gap: 0.8rem; min-height: 1.2rem; }
+  .npc-next,
+  .npc-skip {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.5rem;
+    letter-spacing: 0.04em;
+    background: transparent;
+    border: 0;
+    padding: 0.2rem 0;
+    cursor: pointer;
+    &[hidden] { display: none; }
+  }
+  .npc-next { color: $quest-purple; }
+  .npc-skip { color: #7a7a7a; text-decoration: underline; }
+  .npc-caret { display: inline-block; animation: npc-blink 0.9s steps(2) infinite; }
+}
+
+@keyframes npc-blink { 50% { opacity: 0; } }
+
+/* Shelf: what I'm into right now. Edit in _data/cv.yml (shelf). */
+.cv .card.cv-category-card:nth-of-type(6) .shelf {
+  margin-top: 1.1rem;
+  padding-top: 0.7rem;
+  border-top: 3px dashed $quest-ink;
+
+  .shelf-header {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $quest-purple;
+    margin-bottom: 0.6rem;
+  }
+  .shelf-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shelf-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.5rem 0.65rem;
+    background: #fff6d6;
+    border: 3px solid $quest-ink;
+    box-shadow: 3px 3px 0 rgba($quest-purple, 0.5);
+  }
+  .shelf-kind {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.45rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8a6a00;
+  }
+  .shelf-title { font-family: 'VT323', 'Courier New', monospace; font-size: 1.3rem; line-height: 1.1; color: $quest-ink; }
+  .shelf-note { font-family: 'VT323', 'Courier New', monospace; font-size: 1rem; color: #6b6b6b; }
+}
+
 @keyframes inv-bob {
   0%   { transform: translateY(0); }
   100% { transform: translateY(-4px); }
@@ -799,7 +984,8 @@ hr.pixel-divider.sword {
   .bonus-headline,
   hr.pixel-divider.sword,
   .bonus-banner::before,
-  .cv .card.cv-category-card:nth-of-type(6) .inv-icon {
+  .cv .card.cv-category-card:nth-of-type(6) .inv-icon,
+  .npc .npc-caret {
     animation: none !important;
   }
 }

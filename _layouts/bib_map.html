@@ -1,0 +1,3 @@
+{%- comment -%} One JSON record per paper, read by assets/js/map.js. Used by _pages/map.md. {%- endcomment -%}
+{%- assign venue = entry.venue | default: entry.booktitle | default: entry.journal | default: entry.publisher -%}
+<script type="application/json" class="wmap-paper">{"id": {{ entry.mapid | default: entry.key | jsonify }}, "title": {{ entry.title | strip_html | strip | jsonify }}, "year": {{ entry.year | jsonify }}, "venue": {{ venue | jsonify }}, "url": {{ entry.pdf | default: entry.url | jsonify }}, "tags": {{ entry.tags | jsonify }}}</script>

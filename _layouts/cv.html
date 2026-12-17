@@ -15,6 +15,23 @@ layout: default
   <div class="bonus-banner" aria-hidden="true"></div>
   {% endif %}
 
+  {% if page.npc %}
+  <section class="npc" id="npc" aria-label="A short introduction">
+    <img class="npc-avatar" src="{{ '/assets/img/nazia_dp_dither.png' | relative_url }}" alt="" width="64" height="64">
+    <div class="npc-box">
+      <div class="npc-name">{{ page.npc.name }}</div>
+      <ol class="npc-lines">
+        {% for line in page.npc.lines %}<li class="npc-line">{{ line }}</li>{% endfor %}
+      </ol>
+      <div class="npc-controls">
+        <button type="button" class="npc-next" hidden>Press A <span class="npc-caret" aria-hidden="true">▼</span></button>
+        <button type="button" class="npc-skip" hidden>skip</button>
+      </div>
+    </div>
+  </section>
+  <script defer src="{{ '/assets/js/npc-dialogue.js' | relative_url }}"></script>
+  {% endif %}
+
   <div class="research-motivation-crt">
     <div class="crt-frame">
       <div class="crt-screen-research">
@@ -95,23 +112,40 @@ layout: default
             {% for interest_group in entry.contents %}
             {% for interest in interest_group.items %}
             {% assign inv_slot = inv_slot | plus: 1 %}
-            {% assign inv_words = interest | split: ' ' %}
+            {% assign inv_parts = interest | split: ' | ' %}
+            {% assign inv_words = inv_parts[0] | split: ' ' %}
+            {% assign inv_flavour = inv_parts[1] %}
             {% if inv_words.size > 1 %}
             {% assign inv_icon = inv_words | last %}
             {% assign inv_label_len = inv_words.size | minus: 1 %}
             {% assign inv_label = inv_words | slice: 0, inv_label_len | join: ' ' %}
             {% else %}
             {% assign inv_icon = '' %}
-            {% assign inv_label = interest %}
+            {% assign inv_label = inv_parts[0] %}
             {% endif %}
-            <div class="inv-slot">
+            <div class="inv-slot"{% if inv_flavour %} tabindex="0" aria-label="{{ inv_label | escape }}. {{ inv_flavour | escape }}"{% endif %}>
               <span class="inv-num">{{ inv_slot | prepend: '00' | slice: -2, 2 }}</span>
               <span class="inv-icon" aria-hidden="true">{{ inv_icon }}</span>
               <span class="inv-label">{{ inv_label }}</span>
+              {% if inv_flavour %}<span class="inv-tip" role="tooltip" aria-hidden="true">{{ inv_flavour }}</span>{% endif %}
             </div>
             {% endfor %}
             {% endfor %}
           </div>
+          {% if entry.shelf %}
+          <div class="shelf">
+            <div class="shelf-header">Now on the shelf</div>
+            <ul class="shelf-list">
+              {% for item in entry.shelf %}
+              <li class="shelf-item">
+                <span class="shelf-kind"><span aria-hidden="true">{{ item.icon }}</span> {{ item.kind }}</span>
+                <span class="shelf-title">{{ item.title }}</span>
+                {% if item.note %}<span class="shelf-note">{{ item.note }}</span>{% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
           {% else %}
           {% include cv/nested_list.html %}
           {% endif %}

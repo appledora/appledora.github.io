@@ -16,6 +16,8 @@
     - title: Machine Learning Engineer Intern
       institution: Adobe, San Jose, CA, USA
       year: Summer 2026
+      quest: "Teach a content pipeline to stop repeating itself."
+      difficulty: 5
       maindescription: Worked on Adobe's internal insight diversification pipeline for their AI-powered content generation platform.
 
     # - title: Graduate Teaching Fellow
@@ -24,20 +26,28 @@
     - title: Research Developer
       institution: Wikimedia Foundation, San Francisco, CA, USA
       year: 2022 - 2023
+      quest: "Make NLP tooling that works across Wikimedia's many projects."
+      difficulty: 5
       maindescription: Advised by Dr. Isaac Johnson and Dr. Martin Gerlach — built resources and pipelines for NLP research across the Wikimedia projects.
 
     - title: Machine Learning Engineer
       institution: GigaTech Ltd., Dhaka, Bangladesh
       year: 2021 - 2022
+      quest: "Grow a syntactic treebank for Bangla from scratch."
+      difficulty: 3
       maindescription: Developed the National Syntactic TreeBank for Bangla.
 
     - title: Research Assistant
       institution: BRAC University, Dhaka, Bangladesh
       year: 2022 - 2023
+      quest: "Side quest: more low-resource language research."
+      difficulty: 3
 
     - title: Research Affiliate
       institution: Bengali.AI, Dhaka, Bangladesh
       year: 2021 - 2023
+      quest: "Hand low-resource researchers better loot (datasets)."
+      difficulty: 3
       maindescription: Built resources for low-resource language research.
 
 - title: 📖 Teaching & Mentoring
@@ -162,18 +172,23 @@
   contents:
     - title:
       items:
-        - HOZIER 𓇢𓆸
-        - Malai Chaa ☕
-        - Analog Horror 📽️
-        - Folk Horror 𓍊𓋼𓍊𓋼𓍊
-        - Gothic Horror 🦇
-        - Cosmic Horror 🌌
-        - Ritual Horror 🕯️
-        - Ambient Horror 🌫️
-        - Magical Realism ✨
-        - Fall of my enemies ☠️
-        - VideoGame Lores 🕹️
-        - Comics 🦸‍♂️
-        - Anime productions by Mappa 🎌
-        - Seas with warm water 🌊
-        - Anything by Neil Gaiman and Alan Moore 📚
+        - HOZIER 𓇢𓆸 | +3 mood, hums on repeat
+        - Malai Chaa ☕ | Restores 40 HP, -1 free evening
+        - Analog Horror 📽️ | Grainy tape. Do not rewind.
+        - Folk Horror 𓍊𓋼𓍊𓋼𓍊 | Harvest festival, no exits
+        - Gothic Horror 🦇 | +2 atmosphere, -1 candles
+        - Cosmic Horror 🌌 | Sanity check required
+        - Ritual Horror 🕯️ | Chalk circle sold separately
+        - Ambient Horror 🌫️ | Nothing happens. That is the problem.
+        - Magical Realism ✨ | Totally normal, apart from the ghosts
+        - Fall of my enemies ☠️ | Best served in fiction
+        - VideoGame Lores 🕹️ | Reads every item description
+        - Comics 🦸‍♂️ | Panels per day, plural
+        - Anime productions by Mappa 🎌 | Fluid frames, fragile feelings
+        - Seas with warm water 🌊 | +2 calm, -1 emails answered
+        - Anything by Neil Gaiman and Alan Moore 📚 | Reading list, infinite
+  shelf:
+    - { kind: Listening, icon: 🎧, title: "Hozier", note: "on loop" }
+    - { kind: Reading, icon: 📖, title: "The Sandman", note: "Neil Gaiman" }
+    - { kind: Watching, icon: 📺, title: "Chainsaw Man", note: "MAPPA" }
+    - { kind: Playing, icon: 🎮, title: "Hollow Knight", note: "update me" }

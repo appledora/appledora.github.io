@@ -1,4 +1,5 @@
 - date: 2026-10-23
+  tags: ["life/PhD at BU"]
   inline: true
   icon: 🎓
   content: "Officially a PhD candidate at Boston University!"
@@ -6,6 +7,7 @@
   related_post: ""
   link: ""
 - date: 2026-09-02
+  tags: ["life/Teaching", "life/PhD at BU"]
   inline: true
   icon: 🖍️
   content: "Helping teach CS 440: Intro to AI at Boston University as a Teaching Fellow"
@@ -13,6 +15,7 @@
   related_post: "Review-2026"
   link: ""
 - date: 2026-05-26
+  tags: ["life/Internships"]
   inline: true
   icon: 🎪
   content: "Started internship at Adobe, San Jose, CA"
@@ -20,6 +23,8 @@
   related_post:
   link: ""
 - date: 2026-08-21
+  tags: ["research/Interpretability & unlearning"]
+  papers: [unlearn]
   inline: true
   icon: 🎉
   content: "A paper I co-supervised has been accepted at EMNLP'26 (Findings)!"
@@ -27,6 +32,8 @@
   related_post: "Review-2026"
   link: ""
 - date: 2026-07-23
+  tags: ["research/Multimodal evaluation"]
+  papers: [orient]
   inline: true
   icon: 🎉
   content: " Third first-author paper accepted at ECCV'26 (Main Track)!"
@@ -35,6 +42,7 @@
   link: ""
 
 - date: 2026-03-31
+  tags: ["life/Reviewing", "research/Multimodal evaluation", "research/Efficient adaptation", "research/Interpretability & unlearning"]
   inline: true
   icon: 🔎️
   content: "Reviewed for ICML, ACL-ARR, and CVPR"
@@ -43,6 +51,8 @@
   link: ""
 
 - date: 2026-02-21
+  tags: ["research/Efficient adaptation"]
+  papers: [crisp]
   inline: true
   icon: 🎉
   content: "Second PhD paper accepted at CVPR'26 (Main Track)!"
@@ -50,6 +60,8 @@
   related_post: "CVPR-2026"
   link: ""
 - date: 2026-01-15
+  tags: ["research/Interpretability & unlearning"]
+  papers: [unlearn]
   inline: true
   icon: 🚨
   content: "New preprint on permanent knowledge erasure in LLMs is online! Read it on : <a href='https://arxiv.org/abs/2601.10566' target='_blank' rel='noopener'>[arXiv]</a>"
@@ -57,6 +69,7 @@
   related_post: "TF"
   link: ""
 - date: 2026-01-11
+  tags: ["life/Teaching", "life/PhD at BU"]
   inline: true
   icon: 🖍️
   content: "TF-ing for a new graduate-level course on AI, Security and Entrepreneurship"
@@ -64,12 +77,16 @@
   related_post: "TF"
   link: ""
 - date: 2025-10-25
+  tags: ["languages/Language & culture", "languages/Low-resource speech"]
+  papers: [folklore, dialects]
   inline: true
   icon: 🚨
   content: "New Paper Alert: 2 papers accepted at IJCNLP'25!"
   related_posts: false
   related_post: "ijcnlp-2025"
 - date: 2025-05-22
+  tags: ["research/Multimodal evaluation"]
+  papers: [orient]
   inline: true
   icon: 🚨
   content: "One first-author paper on Orientation understanding is online! Read it on : <a href='https://arxiv.org/abs/2505.21649' target='_blank' rel='noopener'>[arXiv]</a>"
@@ -77,11 +94,13 @@
   related_post: "iclr-2026"
   link: "https://arxiv.org/abs/2505.21649"
 - date: 2025-09-22
+  tags: ["life/Teaching", "life/PhD at BU"]
   inline: true
   icon: ⚔️
   content: "Joined as an Instructor for the NSF REU program at Boston University"
   related_posts: false
 - date: 2025-06-30
+  tags: ["life/Reviewing", "research/Multimodal evaluation", "research/Efficient adaptation", "research/Interpretability & unlearning"]
   inline: true
   icon: 🔎️
   content: "Reviewed for IJCV & ECCV "
@@ -89,49 +108,60 @@
   related_post: "Review-2026"
   link: ""
 - date: 2025-06-22
+  tags: ["life/Conferences & community"]
   inline: true
   icon: 🎪
   content: "Attended CVPR'25 as a WiCV mentee in Nashville, TN"
   related_posts: false
 - date: 2025-04-24
+  tags: ["research/Efficient adaptation", "life/Conferences & community"]
+  papers: [recast]
   inline: true
   icon: 🚀
   content: "Presented our paper at ICLR'25 in Singapore 🇸🇬"
   related_posts: false
 - date: 2025-04-06
+  tags: ["life/Conferences & community"]
   inline: true
   icon: 🎪
   content: "Attended the CRA-W Grad Cohort 2025 in Denver, CO"
   related_posts: false
 
 - date: 2025-01-22
+  tags: ["research/Efficient adaptation", "life/PhD at BU"]
+  papers: [recast]
   inline: true
   icon: 🎉
   content: "First PhD paper accepted at ICLR'25! 🎉"
   related_posts: false
 - date: 2025-01-21
+  tags: ["life/Teaching", "life/PhD at BU"]
   inline: true
   icon: 🖍️
   content: "Started as a Teaching Fellow for graduate-level course on NLP"
   related_posts: false
 - date: 2024-12-22
+  tags: ["life/PhD at BU"]
   inline: true
   icon: 🎓
   content: "Completed Depth requirements for PhD"
   related_posts: false
 - date: 2023-09-05
+  tags: ["life/PhD at BU"]
   inline: true
   icon: ✨
   content: "Officially started my PhD at Boston University!"
   related_posts: false
 
 - date: 2023-04-01
+  tags: ["life/PhD at BU"]
   inline: false
   icon: 🏆
   content: "Awarded Dean's Fellowship at Boston University"
   related_posts: false
 
 - date: 2023-01-01
+  tags: ["life/Internships"]
   inline: false
   icon: ⚔️
   content: "Started Internship at Wikimedia Foundation"
@@ -140,12 +170,15 @@
   link: "https://techblog.wikimedia.org/2023/02/24/from-hell-to-html/"
 
 - date: 2022-09-01
+  tags: ["life/Internships"]
   inline: true
   icon: ⚔️
   content: "Started Outreachy internship with Wikimedia Research team"
   related_posts: false
 
 - date: 2022-06-15
+  tags: ["applied/Applied vision", "applied/Competitions & awards"]
+  papers: [vista]
   inline: false
   icon: 🏆
   content: "Secured 3rd place in CVPR AI City Challenge Track-4"
@@ -153,36 +186,43 @@
   related_post: "aicity-challenge"
 
 - date: 2021-10-20
+  tags: ["life/Conferences & community"]
   inline: true
   icon: 🎪
   content: "Attended Grace Hopper Celebration 2021 as a scholar"
   related_posts: false
 
 - date: 2021-09-01
+  tags: ["life/Conferences & community"]
   inline: true
   icon: 🏆
   content: "Awarded Grace Hopper Scholarship 🎉"
   related_posts: false
 
 - date: 2021-08-10
+  tags: ["applied/Competitions & awards"]
   inline: true
   icon: 🏆
   content: "3rd place in Microsoft Imagine Cup - SEANM regional finals"
   related_posts: false
 
 - date: 2020-12-15
+  tags: ["applied/Applied vision", "applied/Competitions & awards"]
+  papers: [vehicle]
   inline: true
   icon: 🏆
   content: "4th place in DhakaAI Traffic Detection Challenge (out of 250+ teams)"
   related_posts: false
 
 - date: 2019-11-20
+  tags: ["applied/Health & bioinformatics", "applied/Competitions & awards"]
   inline: true
   icon: 🏆
   content: "Champion in BRACATHON 3.0 - Healthcare track 🏆"
   related_posts: false
 
 - date: 2019-10-05
+  tags: ["applied/Competitions & awards"]
   inline: true
   icon: 🏆
   content: "Won hackathon at SUST Tech Fest with VR/AR autism support app"
