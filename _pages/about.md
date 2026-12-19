@@ -58,6 +58,8 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: false  # includes social icons at the bottom of the page
 ---
 
-Hello there!! I'm a CS PhD student at Boston University, trying to understand how multimodal models represent the world and where that understanding quietly falls short. I care a lot about who these models end up working for, so I put a strong emphasis on under-resourced communities, and a good chunk of my **open-source tools and datasets** come from that — see the [projects](/projects) and a partial list of [publications](/publications).
+Hi, I'm Nazia, a CS PhD student at Boston University working on multimodal models. Most of my work asks where vision-language models break (how they judge object orientation, how typographic text can fool them), what they still know after we try to unlearn it, and how to adapt them without a big compute budget. See what I have been upto last few years, right [here](/map)!
 
-Outside the lab you'll find me with my plants🪴, my pottery ⚱️, or deep in pop-culture 🖖 (some of it lives [here](/misc) ✨). If any of the above sounds like something we should work on together, shoot me an email, or just say hi~
+I also build datasets and benchmarks for Bangla speech and language, and release them as open source. You can find them under [projects](/projects), and the papers under [publications](/publications).
+
+Outside the lab I am excited to talk about  plants 🪴, pottery ⚱️, or pop culture 🖖 (some ideas [here](/misc) ✨). If something here overlaps with what you're working on, shoot me an email or just say hi~

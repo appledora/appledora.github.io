@@ -2,8 +2,14 @@
 layout: page
 permalink: /404.html
 title: "Page not found"
-description: "Looks like there has been a mistake. Nothing exists here."
-redirect: true
+description: "You've wandered off the map."
 ---
 
-<p>You will be redirected to the main page within 3 seconds. If not redirected, please go back to the <a href="{{ site.baseurl }}/">home page</a>.</p>
+<div class="lost">
+  <div class="lost-stage" aria-hidden="true">
+    <span class="lost-mark">?</span>
+    <img class="lost-sprite" src="{{ '/assets/img/nazia_sprite.png' | relative_url }}" alt="" width="132" height="140">
+  </div>
+  <p class="lost-text">Hm. This place isn't on the map.</p>
+  <p class="lost-links"><a href="{{ '/' | relative_url }}">Back to START</a> &middot; <a href="{{ '/map/' | relative_url }}">Open the MAP</a></p>
+</div>

@@ -1,0 +1,116 @@
+/* Sprite extras: footer pet, Konami runner, 404 page, map walker.
+   Sprite: assets/img/nazia_sprite.png (66x70). Behaviour: assets/js/sprite-fun.js, assets/js/map.js */
+.footer-pet,
+.konami-runner,
+.lost-sprite,
+.wmap-sprite image {
+  image-rendering: pixelated;
+}
+
+/* Footer pet: naps on the footer edge, wakes when the footer scrolls into view. */
+footer .container { position: relative; }
+.footer-pet {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 100%;
+  width: 44px;
+  line-height: 0;
+  pointer-events: none;
+
+  .footer-pet-img {
+    width: 44px;
+    height: auto;
+    display: block;
+    transform-origin: 50% 100%;
+    transition: transform 0.25s steps(4), filter 0.25s steps(4);
+  }
+  .footer-pet-z {
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.5rem;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    color: #ffbe0b;                      /* gold reads on both the light and the dark theme */
+    text-shadow: 1px 1px 0 #111111, -1px -1px 0 #111111, 1px -1px 0 #111111, -1px 1px 0 #111111;
+    opacity: 0;
+  }
+  &.is-asleep .footer-pet-img { transform: rotate(-14deg) translateY(10px) scaleY(0.88); filter: brightness(0.8) saturate(0.7); }
+  &.is-asleep .footer-pet-z { animation: pet-z 2.4s steps(6) infinite; }
+  &.is-awake .footer-pet-img { animation: pet-hop 0.5s steps(2) 3; }
+  &.is-awake { cursor: pointer; }
+}
+.footer-pet-bubble {
+  position: absolute;
+  right: 50px;
+  bottom: 34px;
+  padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+  font-family: 'VT323', 'Courier New', monospace;
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: #ffffff !important;
+  background: #111111;
+  border: 2px solid #ffbe0b;
+  &[hidden] { display: none; }
+}
+@keyframes pet-hop { 50% { transform: translateY(-8px); } }
+@keyframes pet-z {
+  0% { opacity: 0; transform: translate(0, 4px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(6px, -12px); }
+}
+
+/* Konami runner: crosses the viewport along the bottom edge, hopping. */
+.konami-runner {
+  position: fixed;
+  left: 0;
+  bottom: 10px;
+  z-index: 10001;
+  width: 66px;
+  height: auto;
+  pointer-events: none;
+  transform: scaleX(-1);
+  animation: konami-run 3.6s linear forwards, konami-hop 0.36s steps(2) infinite;
+}
+@keyframes konami-run {
+  from { left: -80px; }
+  to { left: calc(100vw + 20px); }
+}
+@keyframes konami-hop { 50% { margin-bottom: 14px; } }
+
+/* 404 */
+.lost {
+  text-align: center;
+  padding: 1rem 0 2rem;
+
+  .lost-stage { position: relative; display: inline-block; margin-bottom: 0.5rem; }
+  .lost-sprite { width: 132px; height: auto; animation: lost-look 3.2s steps(8) infinite; }
+  .lost-mark {
+    position: absolute;
+    top: -6px;
+    right: -14px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.4rem;
+    color: #6c1fd4;
+    animation: pet-hop 0.8s steps(2) infinite;
+  }
+  .lost-text { font-family: 'VT323', 'Courier New', monospace; font-size: 1.4rem; margin: 0 0 0.3rem; }
+  .lost-links { margin: 0; }
+}
+@keyframes lost-look {
+  0%, 40% { transform: translateX(0); }
+  50%, 90% { transform: translateX(10px) scaleX(-1); }
+  100% { transform: translateX(0); }
+}
+
+/* Map walker: the sprite hops to whichever node you select. */
+.wmap-sprite { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-pet .footer-pet-img,
+  .footer-pet .footer-pet-z,
+  .lost .lost-sprite,
+  .lost .lost-mark { animation: none !important; }
+}

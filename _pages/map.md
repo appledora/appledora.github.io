@@ -8,7 +8,7 @@ nav_order: 3.5
 ---
 
 {%- comment -%} Data comes from the `tags` / `mapid` fields in _bibliography/papers.bib and the `tags` / `papers` fields in _data/news.yml. {%- endcomment -%}
-<div class="terminal-status wmap-terminal" id="wmap">
+<div class="terminal-status wmap-terminal" id="wmap" data-sprite="{{ '/assets/img/nazia_sprite.png' | relative_url }}">
   <div class="status-header">map.log</div>
   <div class="status-content">
     <p class="wmap-hint">Click a topic, paper or event to see what it connects to. Drag nodes around.</p>

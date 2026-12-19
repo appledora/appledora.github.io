@@ -188,7 +188,7 @@
         - Seas with warm water 🌊 | +2 calm, -1 emails answered
         - Anything by Neil Gaiman and Alan Moore 📚 | Reading list, infinite
   shelf:
-    - { kind: Listening, icon: 🎧, title: "Hozier", note: "on loop" }
-    - { kind: Reading, icon: 📖, title: "The Sandman", note: "Neil Gaiman" }
-    - { kind: Watching, icon: 📺, title: "Chainsaw Man", note: "MAPPA" }
-    - { kind: Playing, icon: 🎮, title: "Hollow Knight", note: "update me" }
+    - { kind: Listening, icon: 🎧, title: "Hozier", note: "bog weather" }
+    - { kind: Reading, icon: 📖, title: "Research papers", note: "...for now." }
+    - { kind: Watching, icon: 📺, title: "Apothecary Diaries", note: "<3" }
+    - { kind: Playing, icon: 🎮, title: "", note: "...zzz..." }

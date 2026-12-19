@@ -121,6 +121,7 @@
   var linkG = svg.append('g'), nodeG = svg.append('g'), labelG = svg.append('g').attr('pointer-events', 'none');
 
   var R = { topic: 15, paper: 8, event: 5.5 };
+  var spriteUrl, spriteG = null, walker = { x: 0, y: 0, at: null, moving: false, flip: 1 };
   var linkSel = linkG.selectAll('line').data(links).enter().append('line')
     .attr('class', function (d) { return 'wmap-edge wmap-edge--' + d.rel; });
 
@@ -192,6 +193,7 @@
     linkSel.attr('x1', function (d) { return d.source.x; }).attr('y1', function (d) { return d.source.y; })
       .attr('x2', function (d) { return d.target.x; }).attr('y2', function (d) { return d.target.y; });
     nodeSel.attr('transform', function (d) { return 'translate(' + d.x + ',' + d.y + ')'; });
+    placeWalker();
     labelSel.attr('x', function (d) { return d.x; }).attr('y', function (d) { return d.y; });
     labelSel.selectAll('tspan').attr('x', function () { return this.parentNode.getAttribute('x'); });
   }
@@ -201,6 +203,42 @@
     .on('start', function (ev, d) { if (!ev.active) sim.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
     .on('drag', function (ev, d) { d.fx = ev.x; d.fy = ev.y; })
     .on('end', function (ev, d) { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+
+  // ---- walker: the sprite hops to the selected node ----
+  spriteUrl = root.dataset.sprite;
+  if (spriteUrl) {
+    spriteG = svg.append('g').attr('class', 'wmap-sprite');
+    spriteG.append('image').attr('href', spriteUrl).attr('width', 31).attr('height', 33).attr('x', -15.5).attr('y', -33);
+    var home = byId['t:phd at bu'] || nodes.filter(function (n) { return n.kind === 'topic'; })[0];
+    if (home) { walker.at = home.id; placeWalker(); }
+  }
+  function footOf(n) { return { x: n.x, y: n.y - (n.kind === 'topic' ? R.topic : n.kind === 'paper' ? R.paper * 1.4 : R.event) - 1 }; }
+  function drawWalker() {
+    if (!spriteG) return;
+    spriteG.attr('transform', 'translate(' + walker.x + ',' + walker.y + ')');
+    spriteG.select('image').attr('transform', 'scale(' + walker.flip + ',1)');
+  }
+  function placeWalker() {
+    if (!walker || !spriteG) return;
+    var n = byId[walker.at]; if (!n || walker.moving) return;
+    var f = footOf(n); walker.x = f.x; walker.y = f.y; drawWalker();
+  }
+  function walkTo(id) {
+    if (!spriteG || !byId[id] || id === walker.at || !visible(byId[id])) return;
+    var from = { x: walker.x, y: walker.y }, n = byId[id], to = footOf(n);
+    walker.at = id;
+    walker.flip = to.x > from.x ? -1 : 1;        // the sprite faces left; flip it when heading right
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { placeWalker(); return; }
+    walker.moving = true;
+    spriteG.transition().duration(700).ease(d3.easeLinear).tween('hop', function () {
+      return function (t) {
+        var dst = footOf(n);
+        walker.x = from.x + (dst.x - from.x) * t;
+        walker.y = from.y + (dst.y - from.y) * t - Math.sin(Math.PI * t) * 28;
+        drawWalker();
+      };
+    }).on('end interrupt', function () { walker.moving = false; placeWalker(); });
+  }
 
   // ---- interaction -----------------------------------------------------
   var tip = $('wmap-tip'), wrap = root.querySelector('.wmap-viz-wrap');
@@ -255,6 +293,7 @@
     });
     legend.querySelectorAll('.wmap-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(state.domain === b.dataset.domain)); });
     toggles.querySelectorAll('.wmap-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(state.show[b.dataset.kind])); });
+    if (sel) walkTo(sel);
     renderDetail();
   }
 

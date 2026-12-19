@@ -807,16 +807,17 @@ hr.pixel-divider.sword {
   .npc-line { margin: 0 0 0.35rem; }
   .npc-line[hidden] { display: none; }
   &.is-live:not(.is-skipped) .npc-lines { min-height: 3.9rem; }
+  &.is-live:not(.is-skipped) .npc-box { cursor: pointer; }
 
   .npc-controls { display: flex; justify-content: flex-end; gap: 0.8rem; min-height: 1.2rem; }
   .npc-next,
   .npc-skip {
     font-family: 'Press Start 2P', cursive;
-    font-size: 0.5rem;
+    font-size: 0.6rem;
     letter-spacing: 0.04em;
     background: transparent;
     border: 0;
-    padding: 0.2rem 0;
+    padding: 0.35rem 0.2rem;
     cursor: pointer;
     &[hidden] { display: none; }
   }

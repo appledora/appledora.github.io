@@ -13,6 +13,10 @@
 {%- else -%}
 <footer class="sticky-bottom mt-5">
   <div class="container">
+    <div class="footer-pet" data-sprite="{{ '/assets/img/nazia_sprite.png' | relative_url }}" aria-hidden="true">
+      <img class="footer-pet-img" src="{{ '/assets/img/nazia_sprite.png' | relative_url }}" alt="" width="66" height="70">
+      <span class="footer-pet-z">z z z</span>
+    </div>
     &copy; {{
     site.footer_text }}
     {%- if site.impressum_path -%}

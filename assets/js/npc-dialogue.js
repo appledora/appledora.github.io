@@ -46,8 +46,17 @@
   skip.hidden = false;
   next.addEventListener('click', advance);
   skip.addEventListener('click', skipAll);
+  // Clicking anywhere on the box advances (or finishes the current line); so does the A key.
   root.querySelector('.npc-box').addEventListener('click', function (e) {
-    if (typing && !e.target.closest('button')) finish();
+    if (e.target.closest('.npc-skip') || e.target.closest('.npc-next') || root.classList.contains('is-skipped')) return;
+    advance();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'a' && e.key !== 'A') return;
+    if (e.metaKey || e.ctrlKey || e.altKey || root.classList.contains('is-skipped')) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    advance();
   });
   type(0);
 })();
